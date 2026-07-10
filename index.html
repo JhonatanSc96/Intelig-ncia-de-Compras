@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com;
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com;
+    font-src 'self' https://fonts.gstatic.com;
+    img-src 'self' data:;
+    connect-src 'self' https://docs.google.com https://sheets.googleapis.com;
+  ">
+  <title>Central de Inteligência de Compras — The Kith</title>
+  <meta name="description"
+    content="Dashboard de inteligência de compras para restaurantes e bares. Analise o consumo histórico e tome decisões mais inteligentes.">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- PapaParse (CSV) -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          colors: {
+            bg: {
+              primary: '#070B14',
+              sidebar: 'rgba(11, 17, 32, 0.65)',
+              card: 'rgba(15, 23, 42, 0.45)',
+              hover: 'rgba(255, 255, 255, 0.05)',
+            },
+            'app-border': 'rgba(255, 255, 255, 0.08)',
+            txt: {
+              primary: '#F8FAFC',
+              secondary: '#94A3B8',
+            },
+            success: '#22C55E',
+            warning: '#F59E0B',
+            danger: '#EF4444',
+            info: '#3B82F6',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-bg-primary font-sans text-txt-primary min-h-screen overflow-hidden text-base antialiased relative">
+  <!-- Mesh Gradient Backgrounds -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-info/10 blur-[120px] rounded-full"></div>
+    <div class="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-purple-500/10 blur-[120px] rounded-full"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SETUP SCREEN — exibida na primeira abertura
+  ══════════════════════════════════════════════════════════ -->
+  <div id="setup-screen" class="fixed inset-0 z-50 bg-bg-primary flex items-center justify-center hidden">
+    <div class="setup-glow"></div>
+
+    <div class="relative z-10 w-full max-w-lg mx-4">
+      <!-- Logo -->
+      <div class="text-center mb-10">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-info/10 border border-info/20 mb-5 setup-logo shadow-[0_0_30px_rgba(59,130,246,0.3)] backdrop-blur-xl">
+          <i data-lucide="brain-circuit" class="w-8 h-8 text-info"></i>
+        </div>
+        <h1 class="text-3xl font-bold text-txt-primary mb-2 tracking-tight">Inteligência de Compras</h1>
+        <p class="text-txt-secondary text-sm font-medium">The Kith · Configuração inicial</p>
+      </div>
+
+      <!-- Card de configuração -->
+      <div class="glass-panel/80 backdrop-blur-2xl border border-app-border rounded-[1.5rem] p-8 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+        <h2 class="text-base font-semibold text-txt-primary mb-1">Conectar planilha de dados</h2>
+        <p class="text-sm text-txt-secondary mb-6">Cole abaixo a URL de publicação da sua planilha Google Sheets. Ela nunca será salva no código.</p>
+
+        <div class="space-y-4">
+          <!-- Option 1: URL -->
+          <div>
+            <label for="setup-url" class="block text-[10px] font-bold text-txt-secondary mb-2 uppercase tracking-widest">Opção 1: URL da Planilha</label>
+            <input id="setup-url" type="url" placeholder="https://docs.google.com/spreadsheets/d/..."
+              class="w-full px-4 py-3 bg-bg-hover border border-app-border rounded-xl text-txt-primary text-sm placeholder:text-txt-secondary/50 focus:outline-none focus:border-info focus:ring-1 focus:ring-info transition-all shadow-inner">
+            <p id="setup-url-error" class="text-danger text-xs mt-2 hidden"></p>
+          </div>
+
+          <div class="flex items-center gap-4 my-2">
+            <div class="h-px bg-app-border flex-1"></div>
+            <span class="text-[10px] font-bold text-txt-secondary uppercase tracking-widest">OU</span>
+            <div class="h-px bg-app-border flex-1"></div>
+          </div>
+
+          <!-- Option 2: Upload CSV -->
+          <div>
+            <label class="block text-[10px] font-bold text-txt-secondary mb-2 uppercase tracking-widest">Opção 2: Upload de Arquivo (.csv)</label>
+            <input type="file" id="setup-file" accept=".csv" class="hidden" onchange="handleFileUpload(event)">
+            <label for="setup-file"
+              class="flex flex-col items-center justify-center w-full px-4 py-6 bg-bg-hover/50 border border-dashed border-app-border rounded-xl text-txt-secondary cursor-pointer hover:border-info hover:text-info hover:bg-info/5 transition-all group backdrop-blur-sm">
+              <i data-lucide="upload-cloud" class="w-6 h-6 mb-2 group-hover:-translate-y-1 transition-transform"></i>
+              <span class="text-sm font-medium" id="setup-file-name">Clique para selecionar seu arquivo</span>
+              <span class="text-xs mt-1 opacity-70">Apenas formato CSV</span>
+            </label>
+          </div>
+
+          <div class="bg-info/5 border border-info/20 rounded-xl p-4 mt-2 backdrop-blur-sm">
+            <div class="flex gap-3">
+              <i data-lucide="info" class="w-4 h-4 text-info flex-shrink-0 mt-0.5"></i>
+              <div class="text-xs text-txt-secondary space-y-1">
+                <p>No Google Sheets, acesse <span class="text-txt-primary font-medium">Arquivo → Compartilhar → Publicar na web</span>, selecione a aba e <span class="text-txt-primary font-medium">CSV</span>.</p>
+                <p>Se preferir, faça o download como CSV e faça upload acima.</p>
+              </div>
+            </div>
+          </div>
+
+          <button id="setup-btn" onclick="setupConnect()"
+            class="w-full py-3 bg-info hover:bg-info/90 text-white font-semibold rounded-xl transition-all flex items-center justify-center gap-2 group mt-2 shadow-[0_4px_14px_rgba(59,130,246,0.4)] hover:shadow-[0_6px_20px_rgba(59,130,246,0.6)]">
+            <i data-lucide="plug" class="w-4 h-4 group-hover:rotate-12 transition-transform"></i>
+            Conectar e abrir dashboard
+          </button>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-txt-secondary/50 mt-5">
+        Seus dados nunca saem do seu navegador.
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       LOADING SCREEN — skeleton durante carregamento
+  ══════════════════════════════════════════════════════════ -->
+  <div id="loading-screen" class="fixed inset-0 z-40 bg-bg-primary flex hidden">
+    <!-- Sidebar skeleton -->
+    <div class="w-64 bg-bg-sidebar border-r border-app-border p-5 flex-shrink-0">
+      <div class="skeleton h-8 w-3/4 rounded-lg mb-2"></div>
+      <div class="skeleton h-4 w-1/2 rounded mb-8"></div>
+      <div class="space-y-3">
+        <div class="skeleton h-10 w-full rounded-xl"></div>
+        <div class="skeleton h-10 w-full rounded-xl"></div>
+        <div class="skeleton h-10 w-full rounded-xl"></div>
+        <div class="skeleton h-10 w-full rounded-xl"></div>
+        <div class="skeleton h-10 w-full rounded-xl"></div>
+      </div>
+    </div>
+    <!-- Main skeleton -->
+    <div class="flex-1 p-8 space-y-6">
+      <div class="skeleton h-8 w-48 rounded-lg"></div>
+      <div class="grid grid-cols-4 gap-4">
+        <div class="skeleton h-28 rounded-2xl"></div>
+        <div class="skeleton h-28 rounded-2xl"></div>
+        <div class="skeleton h-28 rounded-2xl"></div>
+        <div class="skeleton h-28 rounded-2xl"></div>
+      </div>
+      <div class="grid grid-cols-3 gap-4">
+        <div class="skeleton h-64 rounded-2xl col-span-2"></div>
+        <div class="skeleton h-64 rounded-2xl"></div>
+      </div>
+      <div class="skeleton h-48 rounded-2xl"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       APP — dashboard principal
+  ══════════════════════════════════════════════════════════ -->
+  <div id="app" class="flex h-screen overflow-hidden hidden">
+
+    <!-- ── SIDEBAR ─────────────────────────────────────── -->
+    <aside id="sidebar"
+      class="sidebar-width bg-bg-sidebar border-r border-app-border flex flex-col flex-shrink-0 transition-all duration-300">
+
+      <!-- Logo/Brand -->
+      <div class="p-5 border-b border-app-border">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-xl bg-info/10 border border-info/20 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="brain-circuit" class="w-5 h-5 text-info"></i>
+          </div>
+          <div class="sidebar-label overflow-hidden">
+            <p class="text-sm font-semibold text-txt-primary leading-tight truncate">Inteligência de Compras</p>
+            <p class="text-xs text-txt-secondary truncate">The Kith</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+        <button class="nav-item active" data-page="overview" onclick="navigateTo('overview', this)" id="nav-overview">
+          <i data-lucide="layout-dashboard" class="nav-icon"></i>
+          <span class="sidebar-label">Visão Geral</span>
+        </button>
+        <button class="nav-item" data-page="consumption" onclick="navigateTo('consumption', this)" id="nav-consumption">
+          <i data-lucide="bar-chart-2" class="nav-icon"></i>
+          <span class="sidebar-label">Consumo</span>
+        </button>
+        <button class="nav-item" data-page="products" onclick="navigateTo('products', this)" id="nav-products">
+          <i data-lucide="package" class="nav-icon"></i>
+          <span class="sidebar-label">Produtos</span>
+        </button>
+        <button class="nav-item" data-page="trends" onclick="navigateTo('trends', this)" id="nav-trends">
+          <i data-lucide="trending-up" class="nav-icon"></i>
+          <span class="sidebar-label">Tendências</span>
+        </button>
+        <button class="nav-item" data-page="recommendations" onclick="navigateTo('recommendations', this)"
+          id="nav-recommendations">
+          <i data-lucide="shopping-cart" class="nav-icon"></i>
+          <span class="sidebar-label">Recomendações</span>
+          <span id="badge-recommendations"
+            class="ml-auto sidebar-label bg-warning/20 text-warning text-xs px-1.5 py-0.5 rounded-full hidden"></span>
+        </button>
+        <button class="nav-item" data-page="alerts" onclick="navigateTo('alerts', this)" id="nav-alerts">
+          <i data-lucide="bell" class="nav-icon"></i>
+          <span class="sidebar-label">Alertas</span>
+          <span id="badge-alerts"
+            class="ml-auto sidebar-label bg-danger/20 text-danger text-xs px-1.5 py-0.5 rounded-full hidden"></span>
+        </button>
+
+        <div class="pt-3 pb-1">
+          <p class="sidebar-label text-xs text-txt-secondary/50 uppercase tracking-widest px-3">Sistema</p>
+        </div>
+        <button class="nav-item" data-page="settings" onclick="navigateTo('settings', this)" id="nav-settings">
+          <i data-lucide="settings" class="nav-icon"></i>
+          <span class="sidebar-label">Configurações</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="p-4 border-t border-app-border">
+        <div class="sidebar-label space-y-2">
+          <div class="flex items-center justify-between text-xs text-txt-secondary">
+            <span>Última atualização</span>
+            <span id="sidebar-last-update" class="text-txt-primary font-medium">—</span>
+          </div>
+          <div class="flex items-center justify-between text-xs text-txt-secondary">
+            <span>Semanas analisadas</span>
+            <span id="sidebar-weeks" class="text-txt-primary font-medium">—</span>
+          </div>
+          <div class="flex items-center justify-between text-xs text-txt-secondary">
+            <span>Produtos ativos</span>
+            <span id="sidebar-products" class="text-txt-primary font-medium">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapse button -->
+      <button id="sidebar-toggle" onclick="toggleSidebar()"
+        class="p-3 border-t border-app-border flex items-center justify-center text-txt-secondary hover:text-txt-primary hover:bg-bg-hover transition-all">
+        <i data-lucide="panel-left-close" class="w-4 h-4" id="sidebar-toggle-icon"></i>
+      </button>
+    </aside>
+
+    <!-- ── MAIN CONTENT ────────────────────────────────── -->
+    <main class="flex-1 overflow-y-auto flex flex-col min-w-0">
+
+      <!-- Global Header -->
+      <header
+        class="sticky top-0 z-30 bg-bg-primary/50 backdrop-blur-2xl border-b border-app-border px-6 py-4 flex items-center gap-4">
+
+        <!-- Mobile menu toggle -->
+        <button class="md:hidden text-txt-secondary hover:text-txt-primary" onclick="toggleSidebar()">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Page title -->
+        <div class="flex-1 min-w-0">
+          <h1 id="header-title" class="text-base font-semibold text-txt-primary truncate">Visão Geral</h1>
+          <p id="header-subtitle" class="text-xs text-txt-secondary truncate">Carregando dados...</p>
+        </div>
+
+        <!-- Search -->
+        <div class="relative hidden md:block">
+          <i data-lucide="search"
+            class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-txt-secondary pointer-events-none"></i>
+          <input id="global-search" type="text" placeholder="Pesquisar produto ou categoria..."
+            oninput="onSearch(this.value)"
+            class="pl-9 pr-4 py-2 w-64 glass-panel border border-app-border rounded-xl text-sm text-txt-primary placeholder:text-txt-secondary/50 focus:outline-none focus:border-info transition-all">
+        </div>
+
+        <!-- Filter: Category -->
+        <select id="filter-category" onchange="onFilterCategory(this.value)"
+          class="hidden md:block px-3 py-2 glass-panel border border-app-border rounded-xl text-sm text-txt-primary focus:outline-none focus:border-info transition-all cursor-pointer">
+          <option value="">Todas as categorias</option>
+        </select>
+
+        <!-- Refresh button -->
+        <button id="refresh-btn" onclick="refreshData()"
+          class="flex items-center gap-2 px-4 py-2 glass-panel border border-app-border hover:bg-bg-hover rounded-xl text-sm font-medium text-txt-primary transition-all group">
+          <i data-lucide="refresh-cw" class="w-4 h-4 group-hover:rotate-180 transition-transform duration-500"
+            id="refresh-icon"></i>
+          <span class="hidden sm:inline">Atualizar</span>
+        </button>
+
+        <!-- Export button -->
+        <button onclick="exportToCSV()"
+          class="flex items-center gap-2 px-4 py-2 bg-info/10 border border-info/20 hover:bg-info/20 rounded-xl text-sm font-medium text-info transition-all">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Exportar</span>
+        </button>
+      </header>
+
+      <!-- ── PAGE: Visão Geral ─────────────────────────── -->
+      <section id="page-overview" class="page-section p-6 lg:p-8 space-y-6">
+
+        <!-- Executive Summary Banner -->
+        <div id="executive-summary" class="glass-panel border border-app-border rounded-2xl p-5 hidden">
+          <div class="flex items-start gap-4">
+            <div class="w-9 h-9 rounded-xl bg-info/10 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="sparkles" class="w-5 h-5 text-info"></i>
+            </div>
+            <div>
+              <p class="text-xs text-txt-secondary uppercase tracking-wider mb-1 font-medium">Resumo Executivo</p>
+              <p id="executive-summary-text" class="text-sm text-txt-primary leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="kpi-card" id="card-active-products">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="kpi-label">Produtos Ativos</p>
+                <p class="kpi-value" id="kpi-active-products">—</p>
+                <p class="kpi-sub" id="kpi-active-products-sub">Aguardando dados</p>
+              </div>
+              <div class="kpi-icon bg-info/10 text-info">
+                <i data-lucide="package" class="w-5 h-5"></i>
+              </div>
+            </div>
+          </div>
+          <div class="kpi-card" id="card-categories">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="kpi-label">Categorias</p>
+                <p class="kpi-value" id="kpi-categories">—</p>
+                <p class="kpi-sub" id="kpi-categories-sub">Aguardando dados</p>
+              </div>
+              <div class="kpi-icon bg-warning/10 text-warning">
+                <i data-lucide="tag" class="w-5 h-5"></i>
+              </div>
+            </div>
+          </div>
+          <div class="kpi-card" id="card-weeks">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="kpi-label">Semanas Analisadas</p>
+                <p class="kpi-value" id="kpi-weeks">—</p>
+                <p class="kpi-sub" id="kpi-weeks-sub">Aguardando dados</p>
+              </div>
+              <div class="kpi-icon bg-success/10 text-success">
+                <i data-lucide="calendar" class="w-5 h-5"></i>
+              </div>
+            </div>
+          </div>
+          <div class="kpi-card" id="card-total">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="kpi-label">Consumo Total</p>
+                <p class="kpi-value" id="kpi-total">—</p>
+                <p class="kpi-sub" id="kpi-total-sub">Aguardando dados</p>
+              </div>
+              <div class="kpi-icon bg-purple-500/10 text-purple-400">
+                <i data-lucide="activity" class="w-5 h-5"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Temporal Chart + Smart Summary -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 glass-panel border border-app-border rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h2 class="text-sm font-semibold text-txt-primary">Evolução Semanal</h2>
+                <p class="text-xs text-txt-secondary">Consumo ao longo do tempo</p>
+              </div>
+              <select id="chart-temporal-filter" onchange="updateTemporalChart()"
+                class="text-xs bg-bg-hover border border-app-border rounded-lg px-2 py-1.5 text-txt-secondary focus:outline-none focus:border-info cursor-pointer">
+                <option value="">Todas as categorias</option>
+              </select>
+            </div>
+            <div class="chart-container">
+              <canvas id="chart-temporal"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-panel border border-app-border rounded-2xl p-5 flex flex-col">
+            <div class="flex items-center gap-2 mb-4">
+              <i data-lucide="zap" class="w-4 h-4 text-warning"></i>
+              <h2 class="text-sm font-semibold text-txt-primary">Insights da Semana</h2>
+            </div>
+            <div id="weekly-insights" class="flex-1 space-y-3 overflow-y-auto">
+              <div class="text-xs text-txt-secondary text-center py-8">Carregando insights...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rankings -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="glass-panel border border-app-border rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h2 class="text-sm font-semibold text-txt-primary">Top 10 Produtos</h2>
+                <p class="text-xs text-txt-secondary">Por consumo total</p>
+              </div>
+              <span
+                class="text-xs bg-bg-hover border border-app-border px-2 py-1 rounded-lg text-txt-secondary">Histórico
+                completo</span>
+            </div>
+            <div class="chart-container-sm">
+              <canvas id="chart-products-ranking"></canvas>
+            </div>
+          </div>
+          <div class="glass-panel border border-app-border rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h2 class="text-sm font-semibold text-txt-primary">Ranking de Categorias</h2>
+                <p class="text-xs text-txt-secondary">Volume por categoria</p>
+              </div>
+              <span
+                class="text-xs bg-bg-hover border border-app-border px-2 py-1 rounded-lg text-txt-secondary">Histórico
+                completo</span>
+            </div>
+            <div class="chart-container-sm">
+              <canvas id="chart-categories-ranking"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smart Table -->
+        <div class="glass-panel border border-app-border rounded-2xl overflow-hidden">
+          <div class="p-5 border-b border-app-border flex items-center justify-between gap-4">
+            <div>
+              <h2 class="text-sm font-semibold text-txt-primary">Produtos que Merecem Atenção</h2>
+              <p class="text-xs text-txt-secondary">Ordenado por relevância</p>
+            </div>
+            <div class="relative">
+              <i data-lucide="search"
+                class="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-txt-secondary pointer-events-none"></i>
+              <input type="text" id="table-search" placeholder="Filtrar tabela..." oninput="filterTable(this.value)"
+                class="pl-8 pr-3 py-2 bg-bg-hover border border-app-border rounded-lg text-xs text-txt-primary placeholder:text-txt-secondary/50 focus:outline-none focus:border-info w-48 transition-all">
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm" id="smart-table">
+              <thead>
+                <tr class="border-b border-app-border">
+                  <th class="table-th" onclick="sortTable('product')">Produto <i data-lucide="chevrons-up-down"
+                      class="inline w-3 h-3 ml-1"></i></th>
+                  <th class="table-th" onclick="sortTable('category')">Categoria</th>
+                  <th class="table-th text-right" onclick="sortTable('lastWeek')">Última Semana</th>
+                  <th class="table-th text-right" onclick="sortTable('average')">Média</th>
+                  <th class="table-th text-center" onclick="sortTable('trend')">Tendência <i data-lucide="chevrons-up-down" class="inline w-3 h-3 ml-1"></i></th>
+                  <th class="table-th text-center" onclick="sortTable('status')">Status <i data-lucide="chevrons-up-down" class="inline w-3 h-3 ml-1"></i></th>
+                  <th class="table-th">Recomendação</th>
+                </tr>
+              </thead>
+              <tbody id="smart-table-body">
+                <tr>
+                  <td colspan="7" class="text-center py-12 text-txt-secondary text-xs">
+                    <i data-lucide="loader-2" class="inline w-4 h-4 animate-spin mr-2"></i>
+                    Carregando dados...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="table-pagination"
+            class="p-4 border-t border-app-border flex items-center justify-between text-xs text-txt-secondary hidden">
+            <span id="table-info"></span>
+            <div class="flex gap-2">
+              <button onclick="prevPage()"
+                class="px-3 py-1.5 bg-bg-hover border border-app-border rounded-lg hover:bg-bg-hover/80 transition-all">Anterior</button>
+              <button onclick="nextPage()"
+                class="px-3 py-1.5 bg-bg-hover border border-app-border rounded-lg hover:bg-bg-hover/80 transition-all">Próximo</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alerts strip -->
+        <div id="alerts-strip" class="space-y-3 hidden">
+          <h2 class="text-sm font-semibold text-txt-primary flex items-center gap-2">
+            <i data-lucide="bell" class="w-4 h-4 text-danger"></i>
+            Alertas
+          </h2>
+          <div id="alerts-list" class="space-y-2"></div>
+        </div>
+
+      </section>
+
+      <!-- ── PAGE: Consumo ────────────────────────────── -->
+      <section id="page-consumption" class="page-section p-6 lg:p-8 space-y-6 hidden">
+        <div class="section-header">
+          <h1 class="section-title">Consumo</h1>
+          <p class="section-sub">Analise o comportamento de consumo por produto e categoria</p>
+        </div>
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <div class="glass-panel border border-app-border rounded-2xl p-5 flex flex-col">
+            <h2 class="text-sm font-semibold text-txt-primary mb-5">Consumo por Categoria</h2>
+            <div class="chart-container flex-1 min-h-[300px]">
+              <canvas id="chart-category-consumption"></canvas>
+            </div>
+          </div>
+          <div class="glass-panel border border-app-border rounded-2xl p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-5">
+              <h2 class="text-sm font-semibold text-txt-primary">Consumo por Produto</h2>
+              <select id="consumption-category-filter" onchange="updateConsumptionPage()"
+                class="text-xs bg-bg-hover border border-app-border rounded-lg px-2 py-1.5 text-txt-secondary focus:outline-none cursor-pointer">
+                <option value="">Todas as categorias</option>
+              </select>
+            </div>
+            <div class="chart-container flex-1 min-h-[300px]">
+              <canvas id="chart-product-consumption"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PAGE: Produtos ───────────────────────────── -->
+      <section id="page-products" class="page-section p-6 lg:p-8 space-y-6 hidden">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Produtos</h1>
+            <p class="section-sub">Visão completa de todos os produtos ativos</p>
+          </div>
+          <div class="relative">
+            <i data-lucide="search"
+              class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-txt-secondary pointer-events-none"></i>
+            <input type="text" id="products-search" placeholder="Buscar produto..."
+              oninput="filterProductsPage(this.value)"
+              class="pl-9 pr-4 py-2 glass-panel border border-app-border rounded-xl text-sm text-txt-primary placeholder:text-txt-secondary/50 focus:outline-none focus:border-info w-56 transition-all">
+          </div>
+        </div>
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <!-- Product cards rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ── PAGE: Tendências ─────────────────────────── -->
+      <section id="page-trends" class="page-section p-6 lg:p-8 space-y-6 hidden">
+        <div class="section-header">
+          <h1 class="section-title">Tendências</h1>
+          <p class="section-sub">Produtos com crescimento, queda e estabilidade</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="glass-panel border border-success/20 rounded-2xl p-5">
+            <div class="flex items-center gap-2 mb-4">
+              <i data-lucide="trending-up" class="w-4 h-4 text-success"></i>
+              <h2 class="text-sm font-semibold text-txt-primary">Em Crescimento</h2>
+            </div>
+            <div id="trends-growing" class="space-y-2"></div>
+          </div>
+          <div class="glass-panel border border-app-border rounded-2xl p-5">
+            <div class="flex items-center gap-2 mb-4">
+              <i data-lucide="minus" class="w-4 h-4 text-txt-secondary"></i>
+              <h2 class="text-sm font-semibold text-txt-primary">Estáveis</h2>
+            </div>
+            <div id="trends-stable" class="space-y-2"></div>
+          </div>
+          <div class="glass-panel border border-danger/20 rounded-2xl p-5">
+            <div class="flex items-center gap-2 mb-4">
+              <i data-lucide="trending-down" class="w-4 h-4 text-danger"></i>
+              <h2 class="text-sm font-semibold text-txt-primary">Em Queda</h2>
+            </div>
+            <div id="trends-falling" class="space-y-2"></div>
+          </div>
+        </div>
+        <div class="glass-panel border border-app-border rounded-2xl p-5">
+          <h2 class="text-sm font-semibold text-txt-primary mb-5">Variação Semanal por Produto</h2>
+          <div class="chart-container">
+            <canvas id="chart-trends"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PAGE: Recomendações ──────────────────────── -->
+      <section id="page-recommendations" class="page-section p-6 lg:p-8 space-y-6 hidden">
+        <div class="section-header">
+          <h1 class="section-title">Recomendações</h1>
+          <p class="section-sub">Ações sugeridas baseadas no histórico</p>
+        </div>
+        <div id="recommendations-list" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ── PAGE: Alertas ────────────────────────────── -->
+      <section id="page-alerts" class="page-section p-6 lg:p-8 space-y-6 hidden">
+        <div class="section-header">
+          <h1 class="section-title">Alertas</h1>
+          <p class="section-sub">Situações que requerem atenção</p>
+        </div>
+        <div class="flex gap-2 flex-wrap" id="alert-level-filters">
+          <button onclick="filterAlertLevel('')" class="alert-filter-btn active" data-level="">Todos</button>
+          <button onclick="filterAlertLevel('critical')" class="alert-filter-btn" data-level="critical">Crítico</button>
+          <button onclick="filterAlertLevel('warning')" class="alert-filter-btn" data-level="warning">Atenção</button>
+          <button onclick="filterAlertLevel('info')" class="alert-filter-btn" data-level="info">Informação</button>
+        </div>
+        <div id="alerts-full-list" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ── PAGE: Configurações ──────────────────────── -->
+      <section id="page-settings" class="page-section p-6 lg:p-8 space-y-6 hidden">
+        <div class="section-header">
+          <h1 class="section-title">Configurações</h1>
+          <p class="section-sub">Gerencie a conexão com a planilha</p>
+        </div>
+
+        <div class="max-w-2xl space-y-4">
+          <!-- Current connection -->
+          <div class="glass-panel border border-app-border rounded-2xl p-6">
+            <h2 class="text-sm font-semibold text-txt-primary mb-4 flex items-center gap-2">
+              <i data-lucide="link" class="w-4 h-4 text-info"></i>
+              Planilha Conectada
+            </h2>
+            <div class="bg-bg-hover border border-app-border rounded-xl p-4 mb-4">
+              <p class="text-xs text-txt-secondary mb-1">URL configurada</p>
+              <p id="settings-current-url" class="text-sm text-txt-primary font-mono break-all"></p>
+            </div>
+            <div class="flex gap-3">
+              <button onclick="showChangeUrl()"
+                class="flex-1 py-2.5 bg-info/10 border border-info/20 hover:bg-info/20 rounded-xl text-sm font-medium text-info transition-all flex items-center justify-center gap-2">
+                <i data-lucide="edit-3" class="w-4 h-4"></i>
+                Alterar planilha
+              </button>
+              <button onclick="forgetData()"
+                class="flex-1 py-2.5 bg-danger/10 border border-danger/20 hover:bg-danger/20 rounded-xl text-sm font-medium text-danger transition-all flex items-center justify-center gap-2">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                Esquecer dados
+              </button>
+            </div>
+          </div>
+
+          <!-- Change URL form (hidden by default) -->
+          <div id="change-url-form" class="glass-panel border border-info/20 rounded-2xl p-6 hidden">
+            <h2 class="text-sm font-semibold text-txt-primary mb-4">Nova URL da Planilha</h2>
+            <input type="url" id="settings-new-url" placeholder="https://docs.google.com/spreadsheets/d/..."
+              class="w-full px-4 py-3 bg-bg-hover border border-app-border rounded-xl text-sm text-txt-primary placeholder:text-txt-secondary/50 focus:outline-none focus:border-info mb-3 transition-all">
+            <div class="flex gap-3">
+              <button onclick="saveNewUrl()"
+                class="flex-1 py-2.5 bg-info hover:bg-info/90 text-white rounded-xl text-sm font-medium transition-all">Salvar
+                e reconectar</button>
+              <button onclick="hideChangeUrl()"
+                class="px-4 py-2.5 bg-bg-hover border border-app-border rounded-xl text-sm text-txt-secondary hover:text-txt-primary transition-all">Cancelar</button>
+            </div>
+          </div>
+
+          <!-- Security info -->
+          <div class="bg-success/5 border border-success/20 rounded-2xl p-5">
+            <div class="flex gap-3">
+              <i data-lucide="shield-check" class="w-5 h-5 text-success flex-shrink-0"></i>
+              <div>
+                <p class="text-sm font-medium text-txt-primary mb-1">Seus dados estão protegidos</p>
+                <ul class="text-xs text-txt-secondary space-y-1">
+                  <li>• A URL da planilha nunca aparece no código-fonte</li>
+                  <li>• Os dados ficam apenas no seu navegador</li>
+                  <li>• Nenhuma informação é enviada para servidores externos</li>
+                  <li>• O sistema opera somente em modo leitura</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       TOAST CONTAINER
+  ══════════════════════════════════════════════════════════ -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       JAVASCRIPT (ordem de dependências)
+  ══════════════════════════════════════════════════════════ -->
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/googleSheets.js"></script>
+  <script src="assets/js/analytics.js"></script>
+  <script src="assets/js/insights.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/filters.js"></script>
+  <script src="assets/js/app.js"></script>
+
+</body>
+
+</html>

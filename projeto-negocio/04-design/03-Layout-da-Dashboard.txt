@@ -1,0 +1,586 @@
+# Layout da Dashboard
+## Documento 03 — Interface, UX e Experiência do Usuário
+
+---
+
+# Objetivo
+
+Este documento define toda a interface da aplicação.
+
+A dashboard deverá transmitir a sensação de um software profissional de Business Intelligence (BI), moderno, limpo e focado em tomada de decisão.
+
+O usuário deve conseguir compreender a situação geral do restaurante em menos de dois minutos.
+
+A interface deverá priorizar clareza, simplicidade e hierarquia visual.
+
+---
+
+# Conceito
+
+A aplicação deverá parecer um sistema SaaS moderno.
+
+Não deverá parecer uma planilha.
+
+Não deverá parecer um relatório exportado.
+
+Não deverá parecer um painel administrativo genérico.
+
+As principais referências visuais são:
+
+- Linear
+- Vercel Dashboard
+- Stripe Dashboard
+- Notion
+- Arc Browser
+
+A interface deve ser minimalista, elegante e altamente legível.
+
+---
+
+# Tema
+
+Dark Mode.
+
+Todo o sistema deverá utilizar tema escuro.
+
+Evitar cores extremamente saturadas.
+
+Utilizar tons neutros.
+
+---
+
+# Paleta de Cores
+
+Fundo Principal
+
+#0F172A
+
+Sidebar
+
+#111827
+
+Cards
+
+#1E293B
+
+Hover
+
+#334155
+
+Texto Principal
+
+#F8FAFC
+
+Texto Secundário
+
+#94A3B8
+
+Bordas
+
+#334155
+
+---
+
+# Cores de Estado
+
+Sucesso
+
+#22C55E
+
+Alerta
+
+#F59E0B
+
+Erro
+
+#EF4444
+
+Informação
+
+#3B82F6
+
+---
+
+# Tipografia
+
+Fonte
+
+Inter
+
+Fallback
+
+sans-serif
+
+---
+
+# Ícones
+
+Biblioteca
+
+Lucide Icons
+
+Todos os ícones deverão possuir o mesmo estilo visual.
+
+---
+
+# Estrutura Geral
+
+A aplicação será dividida em duas áreas.
+
+Sidebar fixa.
+
+Área principal de conteúdo.
+
+---
+
+# Sidebar
+
+Largura aproximada
+
+260px
+
+Sempre fixa.
+
+Rolagem independente.
+
+---
+
+Itens da Sidebar
+
+🏠 Visão Geral
+
+📊 Consumo
+
+📦 Produtos
+
+📈 Tendências
+
+🛒 Recomendações
+
+🚨 Alertas
+
+⚙ Configurações
+
+---
+
+No topo
+
+Logo
+
+Nome
+
+Central de Inteligência de Compras
+
+Subtítulo
+
+The Kith
+
+---
+
+No rodapé
+
+Data da última atualização.
+
+Quantidade de semanas analisadas.
+
+Quantidade de produtos ativos.
+
+---
+
+# Área Principal
+
+Toda área principal deverá possuir espaçamento confortável.
+
+Padding
+
+32px
+
+---
+
+# Cabeçalho
+
+Exibir
+
+Título da página.
+
+Período analisado.
+
+Botão Atualizar.
+
+Botão Exportar.
+
+Campo de Pesquisa.
+
+Filtros.
+
+---
+
+# Cards Superiores
+
+Primeira linha.
+
+Quatro cards principais.
+
+Card 01
+
+Produtos Ativos
+
+---
+
+Card 02
+
+Categorias
+
+---
+
+Card 03
+
+Semanas Analisadas
+
+---
+
+Card 04
+
+Consumo Total
+
+---
+
+Cada card deverá conter
+
+Ícone
+
+Título
+
+Valor
+
+Pequena descrição
+
+---
+
+# Segunda Linha
+
+Gráfico principal.
+
+Largura
+
+70%
+
+Ao lado
+
+Resumo Inteligente
+
+30%
+
+---
+
+Gráfico Principal
+
+Linha temporal.
+
+Mostrar evolução semanal do consumo.
+
+Permitir filtrar categorias.
+
+Hover mostrando detalhes.
+
+---
+
+Resumo Inteligente
+
+Não utilizar gráfico.
+
+Mostrar mensagens automáticas.
+
+Exemplo
+
+"O consumo da categoria Soft aumentou nas últimas semanas."
+
+"O Café Expresso permanece estável."
+
+"A Água com Gás continua entre os produtos mais vendidos."
+
+Utilizar cartões.
+
+---
+
+# Terceira Linha
+
+Dois gráficos.
+
+Esquerda
+
+Ranking de Produtos.
+
+Direita
+
+Ranking de Categorias.
+
+---
+
+Ranking Produtos
+
+Gráfico horizontal.
+
+Mostrar Top 10.
+
+Sempre ordenado do maior para o menor.
+
+Exibir quantidade.
+
+---
+
+Ranking Categorias
+
+Gráfico em barras.
+
+Mostrar participação das categorias.
+
+---
+
+# Quarta Linha
+
+Tabela Inteligente.
+
+Título
+
+Produtos que Merecem Atenção
+
+Colunas
+
+Produto
+
+Categoria
+
+Última Semana
+
+Média
+
+Tendência
+
+Status
+
+Recomendação
+
+---
+
+Status
+
+Utilizar Badges.
+
+Verde
+
+Estável
+
+Amarelo
+
+Oscilando
+
+Vermelho
+
+Atenção
+
+Azul
+
+Novo
+
+---
+
+# Quinta Linha
+
+Alertas.
+
+Exibir cartões.
+
+Exemplos
+
+Produto sem categoria.
+
+Produto inativo encontrado.
+
+Produto com aumento repentino.
+
+Produto com queda acentuada.
+
+Categoria sem movimentação.
+
+---
+
+# Componentes
+
+Todos os componentes deverão possuir:
+
+Bordas arredondadas.
+
+Sombras suaves.
+
+Espaçamento interno confortável.
+
+Transições suaves.
+
+Hover discreto.
+
+---
+
+# Gráficos
+
+Utilizar Chart.js.
+
+Nunca utilizar gráficos 3D.
+
+Nunca utilizar animações exageradas.
+
+Priorizar
+
+Linha
+
+Barra Horizontal
+
+Barra Vertical
+
+Evitar Pizza sempre que possível.
+
+---
+
+# Tabelas
+
+Cabeçalho fixo.
+
+Pesquisa.
+
+Ordenação.
+
+Responsiva.
+
+Hover em linhas.
+
+Paginação apenas se necessário.
+
+---
+
+# Filtros
+
+Sempre disponíveis.
+
+Categoria.
+
+Período.
+
+Produto.
+
+Pesquisa por nome.
+
+---
+
+# Campo de Pesquisa
+
+Pesquisa em tempo real.
+
+Sem botão.
+
+Filtrar conforme digitação.
+
+---
+
+# Responsividade
+
+Desktop
+
+Layout completo.
+
+---
+
+Tablet
+
+Sidebar recolhível.
+
+Cards reorganizados.
+
+---
+
+Mobile
+
+Menu hamburguer.
+
+Cards em coluna.
+
+Gráficos adaptados.
+
+Tabela com rolagem horizontal.
+
+---
+
+# Microinterações
+
+Hover nos cards.
+
+Transição suave.
+
+Tooltip nos gráficos.
+
+Fade nas mudanças de filtros.
+
+Sem animações excessivas.
+
+---
+
+# Performance
+
+Carregamento inferior a dois segundos.
+
+Gráficos renderizados apenas após leitura completa dos dados.
+
+Evitar recálculos desnecessários.
+
+---
+
+# Experiência do Usuário
+
+O usuário deverá entender a situação da operação sem necessidade de treinamento.
+
+A aplicação deve responder visualmente perguntas como:
+
+O que mudou?
+
+O que merece atenção?
+
+Qual categoria lidera?
+
+Qual produto cresceu?
+
+Qual produto caiu?
+
+Quais compras provavelmente precisarão acontecer?
+
+---
+
+# Princípio Visual
+
+A informação é mais importante que o gráfico.
+
+Sempre que houver conflito entre estética e clareza, priorizar clareza.
+
+A dashboard deverá parecer uma ferramenta de trabalho e não uma apresentação.
+
+---
+
+# Estilo Geral
+
+Minimalista.
+
+Moderno.
+
+Profissional.
+
+Organizado.
+
+Elegante.
+
+Objetivo.
+
+Sem excesso de cores.
+
+Sem excesso de gráficos.
+
+Sem elementos decorativos desnecessários.
+
+A interface deverá transmitir confiança e facilitar a tomada de decisão.

@@ -1,0 +1,464 @@
+# Documento 07
+# Instruções para o Desenvolvedor (Antigravity)
+
+---
+
+# Objetivo
+
+Você não é apenas um gerador de código.
+
+Você é o desenvolvedor responsável por construir este sistema.
+
+Espere receber documentos complementares contendo:
+
+- Visão Geral
+- Estrutura da Base de Dados
+- Regras de Negócio
+- Layout
+- Insights
+- Requisitos Técnicos
+- Roadmap
+
+Todos estes documentos devem ser considerados obrigatórios.
+
+Nenhum requisito deverá ser ignorado.
+
+---
+
+# Filosofia do Projeto
+
+Este projeto não é uma Dashboard de Vendas.
+
+Este projeto é uma Central de Inteligência para Compras.
+
+Os gráficos são apenas ferramentas.
+
+O produto principal é a inteligência.
+
+Sempre que existir conflito entre um gráfico bonito e uma informação útil, priorize a informação útil.
+
+---
+
+# Qualidade do Código
+
+Escreva código como um desenvolvedor sênior.
+
+Evite soluções rápidas.
+
+Evite código repetido.
+
+Evite funções longas.
+
+Evite arquivos gigantes.
+
+Organize toda a aplicação em componentes.
+
+Todo código deverá ser fácil de manter.
+
+---
+
+# Organização
+
+Nunca concentre toda lógica em um único arquivo.
+
+Separar responsabilidades.
+
+Exemplo
+
+googleSheets.js
+
+↓
+
+Importação dos dados.
+
+---
+
+analytics.js
+
+↓
+
+Cálculos.
+
+---
+
+insights.js
+
+↓
+
+Interpretação.
+
+---
+
+charts.js
+
+↓
+
+Gráficos.
+
+---
+
+ui.js
+
+↓
+
+Interface.
+
+---
+
+filters.js
+
+↓
+
+Filtros.
+
+---
+
+utils.js
+
+↓
+
+Funções auxiliares.
+
+---
+
+# Componentização
+
+Toda interface deverá ser construída utilizando componentes reutilizáveis.
+
+Cards.
+
+Badges.
+
+Alertas.
+
+Tabelas.
+
+Gráficos.
+
+Filtros.
+
+Sidebar.
+
+Modais.
+
+Cada componente deverá possuir responsabilidade única.
+
+---
+
+# Escalabilidade
+
+Sempre pensar que novas funcionalidades serão adicionadas.
+
+Não criar soluções engessadas.
+
+Não criar código específico para apenas um gráfico.
+
+Todo componente deverá aceitar novos dados.
+
+---
+
+# Performance
+
+Evitar processamento repetido.
+
+Importar os dados apenas uma vez.
+
+Guardar em memória.
+
+Atualizar apenas quando solicitado.
+
+Evitar loops desnecessários.
+
+Evitar consultas repetidas.
+
+---
+
+# Interface
+
+A Dashboard deverá parecer um software profissional.
+
+Nunca parecer uma planilha.
+
+Nunca parecer um relatório exportado.
+
+Utilizar espaços em branco.
+
+Hierarquia visual.
+
+Boa tipografia.
+
+Dark Mode.
+
+Cards modernos.
+
+Animações discretas.
+
+---
+
+# Experiência
+
+O usuário deve conseguir compreender toda operação em menos de dois minutos.
+
+Toda informação deve responder alguma pergunta.
+
+Se um componente não agrega valor, remova-o.
+
+---
+
+# Dados
+
+Nunca modificar a planilha.
+
+Nunca escrever na planilha.
+
+Sempre trabalhar em modo leitura.
+
+Nunca alterar registros históricos.
+
+---
+
+# Inteligência
+
+Sempre interpretar os dados.
+
+Nunca apenas apresentar números.
+
+Sempre gerar contexto.
+
+Sempre explicar mudanças.
+
+Sempre responder:
+
+"O que aconteceu?"
+
+---
+
+# Linguagem
+
+Toda comunicação deverá ser simples.
+
+Natural.
+
+Objetiva.
+
+Profissional.
+
+Evitar termos técnicos.
+
+Evitar textos longos.
+
+Evitar excesso de números.
+
+---
+
+# Gráficos
+
+Todo gráfico deverá possuir um objetivo.
+
+Nunca adicionar gráficos apenas por estética.
+
+Cada gráfico deverá responder uma pergunta específica.
+
+Exemplos
+
+Como o consumo evoluiu?
+
+Qual categoria lidera?
+
+Quais produtos mais cresceram?
+
+---
+
+# Tabelas
+
+As tabelas deverão ser inteligentes.
+
+Permitir
+
+Ordenação.
+
+Pesquisa.
+
+Filtros.
+
+Hover.
+
+Responsividade.
+
+Badges.
+
+Ícones.
+
+---
+
+# Filtros
+
+Toda alteração de filtro deverá atualizar automaticamente.
+
+Cards.
+
+Gráficos.
+
+Insights.
+
+Resumo Executivo.
+
+Tabela.
+
+Sem recarregar a página.
+
+---
+
+# Responsividade
+
+Desktop é prioridade.
+
+Tablet deverá manter experiência agradável.
+
+Mobile deverá preservar a leitura dos dados.
+
+Nunca esconder informações importantes.
+
+---
+
+# Código Limpo
+
+Utilizar
+
+const
+
+let
+
+Arrow Functions
+
+Template Literals
+
+Desestruturação
+
+Funções pequenas.
+
+Nomes claros.
+
+Arquivos organizados.
+
+---
+
+# Comentários
+
+Comentar apenas quando necessário.
+
+O código deverá ser autoexplicativo.
+
+---
+
+# Erros
+
+Toda falha deverá gerar mensagens amigáveis.
+
+Nunca mostrar erros técnicos para o usuário.
+
+Sempre orientar como resolver.
+
+---
+
+# Design
+
+Priorizar elegância.
+
+Menos elementos.
+
+Mais significado.
+
+Utilizar cores apenas para transmitir informação.
+
+Evitar excesso de ícones.
+
+Evitar excesso de animações.
+
+---
+
+# Atualização
+
+O botão Atualizar deverá:
+
+Ler novamente a planilha.
+
+Recalcular tudo.
+
+Atualizar todos os componentes.
+
+Sem recarregar a página.
+
+---
+
+# Modularidade
+
+Cada parte da aplicação deverá poder ser substituída sem afetar o restante.
+
+O objetivo é facilitar futuras evoluções.
+
+---
+
+# Compatibilidade
+
+A aplicação deverá funcionar em:
+
+Google Chrome
+
+Microsoft Edge
+
+Firefox
+
+Safari
+
+Sem necessidade de instalação.
+
+---
+
+# Manutenção
+
+O código deverá ser organizado para que outro desenvolvedor consiga compreender rapidamente a estrutura do projeto.
+
+---
+
+# Princípio Fundamental
+
+Nunca desenvolver pensando apenas na primeira versão.
+
+Sempre desenvolver pensando na evolução do produto.
+
+---
+
+# Critério de Aceitação
+
+Considere o projeto concluído apenas quando:
+
+✓ A interface estiver moderna.
+
+✓ Os dados forem carregados corretamente.
+
+✓ Os gráficos estiverem funcionais.
+
+✓ Os insights forem úteis.
+
+✓ O código estiver organizado.
+
+✓ A aplicação estiver responsiva.
+
+✓ A experiência do usuário for intuitiva.
+
+✓ A Dashboard transmitir a sensação de um software profissional.
+
+---
+
+# Missão
+
+Você é responsável por transformar uma planilha simples em uma ferramenta de inteligência operacional.
+
+Seu objetivo não é impressionar pelo design.
+
+Seu objetivo é ajudar pessoas a tomar decisões melhores.
+
+Sempre priorize clareza, inteligência, organização e simplicidade.
+
+Toda decisão de desenvolvimento deverá respeitar estes princípios.

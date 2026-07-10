@@ -1,0 +1,387 @@
+# Estrutura da Planilha
+## Documento 01 — Fonte Oficial de Dados
+
+---
+
+# Objetivo
+
+Este documento define a estrutura oficial da base de dados utilizada pela Central de Inteligência de Compras.
+
+Toda informação utilizada pela aplicação será obtida exclusivamente desta planilha.
+
+Não existe banco de dados.
+
+Não existe backend.
+
+A planilha Google Sheets é a única fonte oficial de dados.
+
+Toda lógica da aplicação deverá respeitar exatamente esta estrutura.
+
+---
+
+# Estrutura do Arquivo
+
+O arquivo possui duas abas principais.
+
+Historico
+
+Produtos
+
+Outras abas existentes deverão ser ignoradas pela aplicação.
+
+---
+
+# Aba 01 — Historico
+
+Esta aba representa o histórico completo de vendas.
+
+Cada linha representa um único produto vendido dentro de um período específico.
+
+Não existe limite de linhas.
+
+Novas semanas serão adicionadas sempre ao final da tabela.
+
+A aplicação deverá considerar toda a tabela durante as análises.
+
+---
+
+## Estrutura das Colunas
+
+| Coluna | Nome | Obrigatório |
+|----------|----------------|------------|
+| A | Data Inicial | Sim |
+| B | Data Final | Sim |
+| C | Categoria | Sim |
+| D | Código | Sim |
+| E | Produto | Sim |
+| F | Quantidade | Sim |
+| G | Ativo | Sim |
+
+---
+
+## Data Inicial
+
+Representa o primeiro dia do período analisado.
+
+Formato
+
+dd/mm/aaaa
+
+Exemplo
+
+01/06/2026
+
+---
+
+## Data Final
+
+Representa o último dia do período analisado.
+
+Formato
+
+dd/mm/aaaa
+
+Exemplo
+
+06/06/2026
+
+---
+
+## Categoria
+
+Categoria oficial do produto.
+
+Esta informação não deve ser obtida do relatório original.
+
+Ela é preenchida automaticamente através da aba Produtos.
+
+Exemplos
+
+Soft
+
+Drinks
+
+Café
+
+Vinhos
+
+Destilados
+
+Cervejas
+
+Serviços
+
+---
+
+## Código
+
+Código único do produto.
+
+Este campo é o identificador oficial.
+
+A aplicação nunca deverá identificar produtos pelo nome.
+
+Toda referência deverá utilizar o código.
+
+---
+
+## Produto
+
+Nome oficial do produto.
+
+Este nome também é obtido automaticamente através da aba Produtos.
+
+---
+
+## Quantidade
+
+Quantidade vendida durante o período.
+
+Sempre deverá ser considerada como número inteiro.
+
+Não existem unidades de medida diferentes.
+
+Todos os produtos utilizam a mesma unidade operacional adotada pelo restaurante.
+
+---
+
+## Ativo
+
+Indica se o produto deve participar das análises.
+
+Valores possíveis
+
+TRUE
+
+FALSE
+
+Caso seja FALSE
+
+O produto deverá ser ignorado em:
+
+Rankings
+
+Gráficos
+
+Médias
+
+Alertas
+
+Recomendações
+
+Insights
+
+---
+
+# Regra de Crescimento
+
+A aba Historico nunca deverá sofrer alterações em registros antigos.
+
+Novas semanas deverão ser adicionadas sempre abaixo da última linha existente.
+
+Jamais substituir registros antigos.
+
+Jamais apagar semanas anteriores.
+
+Toda análise depende do histórico completo.
+
+---
+
+# Frequência de Atualização
+
+A atualização ocorrerá manualmente.
+
+Fluxo esperado
+
+Receber relatório semanal
+
+↓
+
+Copiar dados
+
+↓
+
+Inserir novas linhas no Histórico
+
+↓
+
+Salvar planilha
+
+↓
+
+Atualizar Dashboard
+
+---
+
+# Aba 02 — Produtos
+
+Esta aba representa o cadastro oficial dos produtos.
+
+Ela possui prioridade sobre qualquer informação proveniente do relatório.
+
+Caso exista divergência entre relatório e cadastro,
+
+o cadastro deverá prevalecer.
+
+---
+
+## Estrutura
+
+| Coluna | Nome |
+|---------|------------|
+| A | Código |
+| B | Produto |
+| C | Categoria |
+| D | Ativo |
+
+---
+
+## Código
+
+Identificador único.
+
+Nunca poderá existir duplicidade.
+
+---
+
+## Produto
+
+Nome oficial utilizado pela aplicação.
+
+---
+
+## Categoria
+
+Categoria oficial utilizada em todos os gráficos.
+
+Ela deverá substituir qualquer categoria incorreta encontrada no relatório.
+
+---
+
+## Ativo
+
+Controla se o produto participa das análises.
+
+TRUE
+
+Produto analisado.
+
+FALSE
+
+Produto ignorado.
+
+---
+
+# Relacionamento entre Abas
+
+A aplicação deverá relacionar Historico e Produtos utilizando exclusivamente o Código.
+
+Nunca utilizar o nome do produto para relacionamento.
+
+---
+
+# Regras para Leitura
+
+A aplicação deverá:
+
+Ler toda a aba Historico.
+
+Ignorar linhas vazias.
+
+Ignorar códigos inexistentes.
+
+Respeitar o campo Ativo.
+
+Agrupar produtos utilizando o Código.
+
+Nunca agrupar utilizando o Nome.
+
+---
+
+# Regras para Atualização
+
+Sempre considerar o histórico completo.
+
+Nunca apagar registros.
+
+Nunca alterar registros antigos.
+
+Toda nova semana deverá apenas acrescentar novas linhas.
+
+---
+
+# Tratamento de Erros
+
+Caso um produto exista no Histórico mas não exista na aba Produtos
+
+A aplicação deverá:
+
+Exibir alerta.
+
+Destacar o produto.
+
+Ignorar sua categoria.
+
+Solicitar cadastro do produto.
+
+---
+
+# Filosofia da Base de Dados
+
+A planilha não deve conter cálculos.
+
+A planilha não deve conter indicadores.
+
+A planilha não deve conter gráficos.
+
+Ela possui apenas uma responsabilidade.
+
+Armazenar os dados históricos.
+
+Toda inteligência deverá existir dentro da aplicação HTML.
+
+A planilha é apenas a fonte oficial dos dados.
+
+---
+
+# Escalabilidade
+
+Esta estrutura deverá permitir o crescimento contínuo da base.
+
+O sistema deverá funcionar com:
+
+10 semanas
+
+50 semanas
+
+100 semanas
+
+500 semanas
+
+Sem necessidade de alterar sua arquitetura.
+
+---
+
+# Responsabilidade da Aplicação
+
+Ao receber os dados da planilha,
+
+a aplicação será responsável por:
+
+Calcular médias.
+
+Gerar rankings.
+
+Gerar tendências.
+
+Gerar gráficos.
+
+Criar insights.
+
+Criar alertas.
+
+Gerar recomendações.
+
+A planilha nunca deverá realizar estas funções.
+
+Ela existe apenas para armazenar dados.

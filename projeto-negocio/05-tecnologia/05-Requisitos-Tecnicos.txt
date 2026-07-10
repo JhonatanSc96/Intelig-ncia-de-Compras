@@ -1,0 +1,638 @@
+# Requisitos Técnicos
+## Documento 05 — Arquitetura e Desenvolvimento
+
+---
+
+# Objetivo
+
+Este documento define os padrões técnicos utilizados no desenvolvimento da Central de Inteligência de Compras.
+
+A aplicação deverá possuir arquitetura simples, organizada, escalável e de fácil manutenção.
+
+Todo o sistema deverá funcionar inteiramente no navegador (Client Side).
+
+Não deverá existir backend.
+
+Toda informação será carregada diretamente da planilha Google Sheets.
+
+---
+
+# Tecnologias Obrigatórias
+
+A aplicação deverá utilizar exclusivamente tecnologias web.
+
+HTML5
+
+CSS3
+
+JavaScript ES6+
+
+TailwindCSS
+
+Chart.js
+
+Google Sheets API
+
+Google Visualization API (Opcional)
+
+Lucide Icons
+
+---
+
+# Tecnologias Não Permitidas
+
+Não utilizar
+
+React
+
+Vue
+
+Angular
+
+Next.js
+
+Node.js
+
+PHP
+
+Laravel
+
+Banco de Dados
+
+Firebase
+
+Frameworks pesados
+
+O objetivo é manter uma aplicação leve.
+
+---
+
+# Arquitetura de Pastas
+
+Organizar o projeto da seguinte forma.
+
+/
+
+index.html
+
+/assets
+
+/css
+
+style.css
+
+/js
+
+app.js
+
+charts.js
+
+filters.js
+
+insights.js
+
+utils.js
+
+/api
+
+googleSheets.js
+
+/components
+
+sidebar.js
+
+cards.js
+
+table.js
+
+charts.js
+
+summary.js
+
+/icons
+
+README.md
+
+---
+
+# Organização do Código
+
+Cada arquivo JavaScript deverá possuir apenas uma responsabilidade.
+
+Exemplo
+
+app.js
+
+Inicialização da aplicação.
+
+---
+
+googleSheets.js
+
+Leitura da planilha.
+
+---
+
+charts.js
+
+Renderização dos gráficos.
+
+---
+
+filters.js
+
+Filtros.
+
+---
+
+summary.js
+
+Resumo Inteligente.
+
+---
+
+insights.js
+
+Motor de Insights.
+
+---
+
+utils.js
+
+Funções auxiliares.
+
+---
+
+# Responsabilidades
+
+## index.html
+
+Estrutura principal.
+
+Não conter lógica.
+
+---
+
+## style.css
+
+Personalizações do Tailwind.
+
+Animações.
+
+Variáveis.
+
+---
+
+## app.js
+
+Inicialização.
+
+Fluxo principal.
+
+Atualização dos componentes.
+
+---
+
+## googleSheets.js
+
+Ler a planilha.
+
+Converter dados.
+
+Normalizar registros.
+
+Tratar erros.
+
+---
+
+## charts.js
+
+Todos os gráficos.
+
+Nenhuma regra de negócio.
+
+---
+
+## insights.js
+
+Toda inteligência.
+
+Nenhum código visual.
+
+---
+
+## filters.js
+
+Pesquisa.
+
+Filtros.
+
+Ordenação.
+
+---
+
+# Fluxo da Aplicação
+
+Ao abrir.
+
+Carregar HTML
+
+↓
+
+Carregar CSS
+
+↓
+
+Carregar JavaScript
+
+↓
+
+Ler Google Sheets
+
+↓
+
+Validar dados
+
+↓
+
+Normalizar dados
+
+↓
+
+Gerar indicadores
+
+↓
+
+Gerar Insights
+
+↓
+
+Renderizar gráficos
+
+↓
+
+Renderizar tabelas
+
+↓
+
+Aplicar filtros
+
+↓
+
+Aplicação pronta
+
+---
+
+# Fonte de Dados
+
+Sempre utilizar Google Sheets.
+
+Nunca utilizar arquivos locais.
+
+Nunca utilizar banco de dados.
+
+Nunca salvar informações.
+
+---
+
+# Atualização
+
+A Dashboard deverá sempre refletir os dados atuais da planilha.
+
+Sempre que o usuário clicar em Atualizar
+
+↓
+
+Ler novamente a planilha
+
+↓
+
+Refazer todos os cálculos
+
+↓
+
+Atualizar interface
+
+Sem recarregar a página.
+
+---
+
+# Estrutura dos Dados
+
+A aplicação deverá considerar apenas as seguintes colunas.
+
+Data Inicial
+
+Data Final
+
+Categoria
+
+Código
+
+Produto
+
+Quantidade
+
+Ativo
+
+Nenhuma outra coluna deverá ser utilizada.
+
+---
+
+# Tratamento de Erros
+
+Caso a planilha esteja indisponível.
+
+Mostrar mensagem amigável.
+
+Nunca exibir erro técnico.
+
+---
+
+Caso exista coluna ausente.
+
+Informar claramente.
+
+---
+
+Caso não existam registros.
+
+Exibir Dashboard vazia.
+
+---
+
+Caso existam produtos sem cadastro.
+
+Exibir alerta.
+
+---
+
+# Performance
+
+Carregamento inicial inferior a dois segundos.
+
+Filtros instantâneos.
+
+Gráficos atualizados em tempo real.
+
+Evitar cálculos repetidos.
+
+Evitar múltiplas leituras da planilha.
+
+Todos os cálculos deverão ocorrer apenas uma vez após a importação.
+
+---
+
+# Cache
+
+Após carregar os dados.
+
+Manter em memória.
+
+Não realizar nova leitura enquanto o usuário navega.
+
+Atualizar apenas quando solicitado.
+
+---
+
+# Responsividade
+
+Desktop
+
+Experiência completa.
+
+---
+
+Tablet
+
+Sidebar recolhível.
+
+---
+
+Mobile
+
+Menu lateral.
+
+Cards reorganizados.
+
+Tabela adaptável.
+
+---
+
+# Gráficos
+
+Utilizar Chart.js.
+
+Todos deverão ser responsivos.
+
+Tooltip personalizado.
+
+Legenda clara.
+
+Cores consistentes.
+
+---
+
+# Animações
+
+Utilizar animações discretas.
+
+Fade
+
+Slide
+
+Opacity
+
+Evitar animações chamativas.
+
+---
+
+# Componentes
+
+Todos os componentes deverão ser reutilizáveis.
+
+Cards
+
+Tabelas
+
+Badges
+
+Alertas
+
+Gráficos
+
+Filtros
+
+---
+
+# Tabelas
+
+Ordenação.
+
+Pesquisa.
+
+Scroll.
+
+Cabeçalho fixo.
+
+Hover.
+
+---
+
+# Código
+
+Utilizar
+
+const
+
+let
+
+Arrow Functions
+
+Template Literals
+
+Desestruturação
+
+Funções pequenas.
+
+Código limpo.
+
+Comentários apenas quando necessários.
+
+---
+
+# Nomenclatura
+
+Utilizar inglês para variáveis.
+
+Exemplo
+
+product
+
+category
+
+quantity
+
+history
+
+trend
+
+summary
+
+dashboard
+
+chart
+
+Nunca misturar português e inglês.
+
+Todo texto exibido ao usuário permanecerá em português.
+
+---
+
+# TailwindCSS
+
+Utilizar classes utilitárias.
+
+Evitar CSS repetido.
+
+Criar componentes reutilizáveis.
+
+---
+
+# Chart.js
+
+Todos os gráficos deverão possuir.
+
+Tooltip.
+
+Legenda.
+
+Responsividade.
+
+Hover.
+
+Transições suaves.
+
+---
+
+# Filtros
+
+Filtros deverão atualizar.
+
+Cards.
+
+Gráficos.
+
+Tabelas.
+
+Insights.
+
+Resumo Executivo.
+
+Sem recarregar a página.
+
+---
+
+# Pesquisa
+
+Pesquisar em tempo real.
+
+Produto.
+
+Categoria.
+
+Código.
+
+---
+
+# Acessibilidade
+
+Contraste adequado.
+
+Fonte legível.
+
+Navegação por teclado.
+
+Labels.
+
+ARIA quando necessário.
+
+---
+
+# Escalabilidade
+
+O sistema deverá permitir adicionar futuramente.
+
+Estoque.
+
+Fornecedores.
+
+CMV.
+
+Compras.
+
+Pedidos.
+
+Sem necessidade de alterar a arquitetura.
+
+---
+
+# Segurança
+
+Nunca alterar a planilha.
+
+Nunca enviar dados.
+
+Nunca salvar informações.
+
+Modo somente leitura.
+
+---
+
+# Objetivo Final
+
+Ao finalizar o desenvolvimento, a aplicação deverá possuir aparência de um software profissional.
+
+O usuário deverá conseguir abrir a aplicação, conectar uma planilha Google Sheets e visualizar automaticamente todos os indicadores, gráficos, insights e recomendações sem qualquer configuração adicional.
+
+Todo o sistema deverá ser organizado, performático, intuitivo e preparado para evoluções futuras.

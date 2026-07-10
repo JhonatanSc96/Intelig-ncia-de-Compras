@@ -1,0 +1,184 @@
+# 🔐 Segurança e Revisão de Código
+## Documento 09 — Cybersegurança e Boas Práticas
+
+---
+
+# Contexto de Segurança
+
+Por ser uma aplicação 100% Client-Side (sem backend), toda lógica roda
+no navegador do usuário. Isso traz vantagens (sem servidor para hackear)
+e desafios (código visível no browser).
+
+Este documento define as medidas adotadas para proteger as informações
+e garantir uma aplicação segura.
+
+---
+
+# Principal Risco: Exposição da Planilha
+
+O maior risco deste projeto é o ID/URL da planilha Google Sheets
+ficar hardcoded (fixo) no código-fonte, expondo os dados para qualquer
+pessoa que inspecione o JavaScript.
+
+## Solução adotada: Configuração pelo Usuário
+
+A URL da planilha NUNCA será salva no código.
+
+O usuário insere a URL diretamente na interface na primeira abertura.
+
+A URL é armazenada apenas no localStorage do navegador, com encoding.
+
+Apenas o usuário com acesso ao computador pode ver essa informação.
+
+---
+
+# Medidas de Segurança Implementadas
+
+## 1. Nenhuma credencial no código
+
+Proibido salvar no código:
+- URL da planilha
+- Chave de API
+- Tokens
+- Senhas
+
+Toda configuração é feita pelo usuário na interface.
+
+---
+
+## 2. Configuração segura em localStorage
+
+A URL da planilha é salva localmente no navegador com btoa() encoding.
+
+Não é criptografia forte, mas evita exposição direta em texto puro.
+
+O usuário pode apagar os dados a qualquer momento clicando em "Esquecer dados".
+
+---
+
+## 3. Validação de entrada
+
+Toda URL inserida pelo usuário passa por validação antes de ser aceita.
+
+Regras de validação:
+- Deve ser uma URL válida
+- Deve ser do domínio docs.google.com
+- Deve conter /spreadsheets/
+- Deve conter o parâmetro de publicação correto
+
+---
+
+## 4. Modo somente leitura
+
+A aplicação nunca realiza operações de escrita na planilha.
+
+Apenas requisições GET são feitas.
+
+A planilha deve ser publicada como CSV público (sem autenticação necessária).
+
+---
+
+## 5. Content Security Policy (CSP)
+
+O arquivo index.html conterá meta tags CSP para:
+- Bloquear execução de scripts externos não autorizados
+- Bloquear iframes não autorizados
+- Bloquear requisições para domínios não previstos
+
+---
+
+## 6. Sanitização de dados
+
+Todos os dados recebidos da planilha passam por sanitização antes
+de serem exibidos na interface.
+
+Isso previne ataques XSS (Cross-Site Scripting) caso alguém insira
+código malicioso nos campos da planilha.
+
+---
+
+## 7. Rate Limiting de atualização
+
+O botão Atualizar terá cooldown de 30 segundos.
+
+Isso evita requisições excessivas ao Google Sheets.
+
+---
+
+## 8. Sem dependências externas de CDN suspeitas
+
+Todas as bibliotecas são carregadas de CDNs confiáveis:
+- TailwindCSS via CDN oficial
+- Chart.js via CDN oficial
+- Lucide Icons via CDN oficial
+
+Nenhuma biblioteca desconhecida será utilizada.
+
+---
+
+# Fluxo de Configuração Segura
+
+Primeira abertura:
+→ Tela de boas-vindas
+→ Campo para inserir URL da planilha
+→ Validação da URL
+→ Salvar com encoding no localStorage
+→ Dashboard carrega
+
+Próximas aberturas:
+→ Verificar se existe configuração salva
+→ Carregar automaticamente
+→ Dashboard carrega
+
+---
+
+# O que a aplicação NÃO faz (por segurança)
+
+✗ Não envia dados para servidores externos
+✗ Não coleta informações do usuário
+✗ Não rastreia comportamento
+✗ Não armazena dados da planilha permanentemente
+✗ Não realiza autenticação com senhas
+✗ Não escreve na planilha
+✗ Não executa código externo dinamicamente
+
+---
+
+# Checklist de Revisão de Código
+
+Antes de considerar o projeto concluído, revisar:
+
+[ ] Nenhuma URL hardcoded no código
+[ ] Nenhuma chave de API no código
+[ ] Todos os dados sanitizados antes de renderizar
+[ ] CSP implementado no index.html
+[ ] Validação de URL funcionando
+[ ] Rate limiting no botão de atualização
+[ ] localStorage usando encoding
+[ ] Opção de "esquecer dados" funcionando
+[ ] Nenhuma requisição para domínios não autorizados
+[ ] Todas as dependências de CDN verificadas
+
+---
+
+# Limitação Honesta
+
+Por ser Client-Side, a proteção tem limites naturais.
+
+Qualquer usuário com acesso ao computador pode:
+- Abrir o DevTools e ver o localStorage
+- Inspecionar o código JavaScript
+
+Para ambientes de alta segurança, a solução ideal seria um backend.
+
+Para o contexto deste projeto (uso interno em restaurante), o nível
+de proteção implementado é adequado e suficiente.
+
+---
+
+# Recomendações ao Usuário
+
+1. Publicar a planilha com permissão mínima necessária
+2. Não compartilhar o computador com pessoas não autorizadas
+3. Em caso de troca de funcionários, trocar a URL da planilha
+4. Usar a opção "Esquecer dados" ao sair de computadores compartilhados

@@ -1,0 +1,360 @@
+# Regras de Negócio
+## Documento 02 — Motor de Inteligência
+
+---
+
+# Objetivo
+
+Este documento define como a aplicação deverá interpretar os dados presentes na planilha.
+
+O sistema não deverá apenas apresentar números.
+
+Sua principal responsabilidade é transformar dados históricos em informações úteis para auxiliar decisões de compra.
+
+Todas as análises deverão ser realizadas automaticamente.
+
+Nenhuma informação deverá ser cadastrada manualmente.
+
+---
+
+# Filosofia
+
+A dashboard não é um relatório.
+
+Ela é um assistente de decisão.
+
+Sempre que possível o sistema deverá responder perguntas ao invés de apenas mostrar gráficos.
+
+Exemplo:
+
+❌ Média semanal
+
+✔ O consumo deste produto está aumentando.
+
+---
+
+❌ Quantidade vendida
+
+✔ Este produto merece atenção.
+
+---
+
+❌ Ranking
+
+✔ Este produto está entre os cinco mais importantes da operação.
+
+---
+
+# Regra Geral
+
+Toda análise deverá utilizar o histórico completo.
+
+Nunca utilizar apenas a última semana.
+
+A última semana serve apenas como referência para comparação.
+
+---
+
+# Indicadores Obrigatórios
+
+O sistema deverá calcular automaticamente para todos os produtos ativos.
+
+---
+
+## Consumo Total
+
+Soma de todas as quantidades vendidas.
+
+---
+
+## Consumo Médio
+
+Média simples considerando todas as semanas em que o produto aparece.
+
+Fórmula
+
+Total vendido ÷ Número de semanas.
+
+---
+
+## Maior Consumo
+
+Maior quantidade registrada em uma única semana.
+
+---
+
+## Menor Consumo
+
+Menor quantidade registrada em uma única semana.
+
+---
+
+## Número de Semanas
+
+Quantidade de semanas em que o produto possui histórico.
+
+---
+
+## Última Venda
+
+Quantidade registrada na semana mais recente.
+
+---
+
+# Tendência
+
+O sistema deverá comparar as últimas semanas.
+
+Resultado possível.
+
+⬆ Crescimento
+
+⬇ Queda
+
+➡ Estável
+
+A tendência nunca deverá ser baseada em apenas uma semana.
+
+Sempre considerar comportamento recente.
+
+---
+
+# Oscilação
+
+O sistema deverá medir quanto um produto varia ao longo do tempo.
+
+Produtos com pouca variação deverão ser classificados como:
+
+Estáveis.
+
+Produtos com muita variação deverão ser classificados como:
+
+Instáveis.
+
+---
+
+# Ranking Geral
+
+Criar automaticamente.
+
+Top 10 produtos mais consumidos.
+
+Top 10 categorias.
+
+Top produtos por categoria.
+
+---
+
+# Crescimento
+
+O sistema deverá identificar automaticamente.
+
+Produtos que aumentaram consumo.
+
+Produtos que diminuíram consumo.
+
+Produtos sem alteração significativa.
+
+---
+
+# Alertas
+
+Criar automaticamente.
+
+Exemplos.
+
+Consumo muito acima da média.
+
+Consumo muito abaixo da média.
+
+Produto parado.
+
+Produto recém-cadastrado.
+
+Produto sem categoria.
+
+Produto inativo encontrado no histórico.
+
+---
+
+# Recomendações
+
+A aplicação deverá gerar recomendações automáticas.
+
+Exemplo.
+
+Produto com consumo crescente.
+
+Sugestão.
+
+"Acompanhar aumento de consumo nas próximas semanas."
+
+---
+
+Produto com consumo estável.
+
+Sugestão.
+
+"Manter padrão atual de compra."
+
+---
+
+Produto com queda constante.
+
+Sugestão.
+
+"Reavaliar necessidade de reposição."
+
+---
+
+Produto sem movimentação.
+
+Sugestão.
+
+"Verificar permanência no estoque."
+
+---
+
+# Produtos Ativos
+
+Somente produtos ativos deverão participar de:
+
+Gráficos
+
+Rankings
+
+Indicadores
+
+Médias
+
+Recomendações
+
+Insights
+
+Produtos inativos deverão permanecer apenas para consulta histórica.
+
+---
+
+# Categorias
+
+Todas as análises deverão permitir agrupamento por categoria.
+
+Exemplos.
+
+Soft
+
+Drinks
+
+Café
+
+Destilados
+
+Cervejas
+
+Vinhos
+
+Serviços
+
+---
+
+# Insights Automáticos
+
+Sempre que possível a aplicação deverá gerar mensagens automáticas.
+
+Exemplos.
+
+"O consumo de Café Expresso permaneceu estável nas últimas semanas."
+
+"A categoria Soft representa o maior volume de vendas."
+
+"Três produtos apresentaram crescimento consecutivo."
+
+"Cinco produtos tiveram queda de consumo."
+
+"Dois produtos aparecem apenas uma vez no histórico."
+
+"As vendas da categoria Drinks aumentaram em relação ao período anterior."
+
+---
+
+# Comparações
+
+A aplicação deverá permitir.
+
+Última semana × Histórico.
+
+Categoria × Categoria.
+
+Produto × Produto.
+
+Semana × Semana.
+
+---
+
+# Inteligência
+
+A aplicação deverá evitar apresentar números sem contexto.
+
+Sempre que possível transformar números em interpretação.
+
+Exemplo.
+
+Em vez de mostrar:
+
+Consumo Médio = 57
+
+Preferir:
+
+"O produto mantém um consumo médio de aproximadamente 57 unidades por semana."
+
+---
+
+# Critérios de Qualidade
+
+Todas as informações deverão ser:
+
+Objetivas.
+
+Fáceis de interpretar.
+
+Visuais.
+
+Relevantes.
+
+Baseadas em dados.
+
+Sem necessidade de conhecimento técnico.
+
+---
+
+# Princípio Fundamental
+
+A aplicação nunca deverá gerar informações inventadas.
+
+Todas as conclusões deverão ser derivadas exclusivamente dos dados da planilha.
+
+Caso não exista histórico suficiente para uma análise, o sistema deverá informar isso claramente ao usuário.
+
+---
+
+# Prioridade
+
+Sempre priorizar informações que auxiliem a tomada de decisão.
+
+A dashboard deverá responder rapidamente perguntas como:
+
+Quais produtos mais importantes da operação?
+
+Quais categorias possuem maior consumo?
+
+Quais produtos mudaram de comportamento?
+
+Quais itens merecem atenção?
+
+O que mudou na última semana?
+
+Quais produtos apresentam consumo previsível?
+
+Quais produtos apresentam comportamento irregular?
+
+Toda funcionalidade deverá existir apenas se ajudar a responder alguma dessas perguntas.

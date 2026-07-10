@@ -1,0 +1,364 @@
+# Roadmap do Produto
+## Documento 06 — Evolução da Central de Inteligência de Compras
+
+---
+
+# Objetivo
+
+Este documento define a evolução planejada da Central de Inteligência de Compras.
+
+O objetivo é orientar futuras implementações e garantir que a arquitetura da aplicação seja preparada para crescimento contínuo.
+
+Mesmo que todas as funcionalidades não sejam implementadas imediatamente, o sistema deverá ser desenvolvido pensando em escalabilidade.
+
+---
+
+# Visão de Longo Prazo
+
+A Central de Inteligência de Compras deverá evoluir de uma dashboard de análise para uma plataforma inteligente de apoio à tomada de decisão.
+
+O foco continuará sendo transformar dados em informações úteis para a operação.
+
+---
+
+# Versão 1.0
+
+## Dashboard Inteligente
+
+Objetivo
+
+Criar uma aplicação web capaz de interpretar automaticamente os dados presentes na planilha Google Sheets.
+
+Funcionalidades
+
+✓ Leitura automática da planilha
+
+✓ Atualização manual
+
+✓ Dashboard responsiva
+
+✓ Tema escuro
+
+✓ Cards inteligentes
+
+✓ Gráficos
+
+✓ Ranking de produtos
+
+✓ Ranking de categorias
+
+✓ Pesquisa
+
+✓ Filtros
+
+✓ Insights automáticos
+
+✓ Recomendações
+
+✓ Alertas
+
+✓ Resumo Executivo
+
+Status
+
+Versão Inicial
+
+---
+
+# Versão 1.1
+
+## Melhorias de Experiência
+
+Objetivo
+
+Melhorar a usabilidade.
+
+Novidades
+
+Indicador de carregamento.
+
+Animações suaves.
+
+Exportação para PDF.
+
+Exportação para Excel.
+
+Compartilhamento de relatórios.
+
+Modo tela cheia.
+
+Melhorias na pesquisa.
+
+---
+
+# Versão 1.2
+
+## Histórico Inteligente
+
+Objetivo
+
+Permitir comparações temporais.
+
+Funcionalidades
+
+Comparar semanas.
+
+Comparar meses.
+
+Comparar categorias.
+
+Comparar produtos.
+
+Mostrar evolução histórica.
+
+Mostrar sazonalidade.
+
+Linha do tempo.
+
+---
+
+# Versão 1.5
+
+## Recomendações Inteligentes
+
+Objetivo
+
+Começar a auxiliar diretamente nas compras.
+
+Novidades
+
+Sugestão de frequência de compra.
+
+Produtos com maior estabilidade.
+
+Produtos com maior risco de ruptura.
+
+Produtos com crescimento constante.
+
+Produtos com queda contínua.
+
+Sugestões baseadas no histórico.
+
+---
+
+# Versão 2.0
+
+## Inteligência Operacional
+
+Objetivo
+
+Transformar a Dashboard em uma ferramenta operacional.
+
+Novidades
+
+Estimativa automática de consumo.
+
+Previsão da próxima semana.
+
+Comparação entre períodos.
+
+Indicadores de sazonalidade.
+
+Análise por categoria.
+
+Resumo semanal automático.
+
+---
+
+# Versão 2.5
+
+## Gestão de Compras
+
+Objetivo
+
+Apoiar diretamente o comprador.
+
+Novidades
+
+Lista sugerida de compras.
+
+Produtos prioritários.
+
+Produtos de baixa prioridade.
+
+Quantidade recomendada.
+
+Resumo para impressão.
+
+Planejamento semanal.
+
+---
+
+# Versão 3.0
+
+## Inteligência Artificial
+
+Objetivo
+
+Utilizar IA para interpretação dos dados.
+
+Novidades
+
+Resumo escrito automaticamente.
+
+Explicação dos gráficos.
+
+Detecção de padrões.
+
+Detecção de anomalias.
+
+Previsão de comportamento.
+
+Sugestões inteligentes.
+
+Chat interno para perguntas.
+
+Exemplo
+
+"Quais produtos mais cresceram?"
+
+"O que mudou nesta semana?"
+
+"Qual categoria merece atenção?"
+
+---
+
+# Versão 4.0
+
+## Plataforma Completa
+
+Objetivo
+
+Evoluir para um sistema completo.
+
+Possibilidades futuras
+
+Controle de estoque.
+
+Cadastro de fornecedores.
+
+Integração com ERP.
+
+Integração com sistemas de PDV.
+
+Comparação entre unidades.
+
+Controle de compras.
+
+Indicadores financeiros.
+
+CMV.
+
+---
+
+# Melhorias Técnicas Futuras
+
+Arquitetura modular.
+
+Componentes reutilizáveis.
+
+Melhor performance.
+
+Lazy Loading.
+
+PWA.
+
+Instalação no computador.
+
+Modo Offline.
+
+Sincronização automática.
+
+---
+
+# Melhorias Visuais
+
+Dashboard personalizável.
+
+Widgets.
+
+Escolha de cores.
+
+Escolha de gráficos.
+
+Layout configurável.
+
+Favoritos.
+
+Painel inicial personalizado.
+
+---
+
+# Melhorias Analíticas
+
+Novos indicadores.
+
+Consumo médio móvel.
+
+Desvio padrão.
+
+Produtos mais previsíveis.
+
+Produtos mais instáveis.
+
+Categorias emergentes.
+
+Alertas inteligentes.
+
+Correlação entre categorias.
+
+---
+
+# Melhorias de Usabilidade
+
+Busca inteligente.
+
+Atalhos de teclado.
+
+Modo compacto.
+
+Tema claro.
+
+Modo apresentação.
+
+Painel de favoritos.
+
+Notificações.
+
+---
+
+# Integrações Futuras
+
+Google Sheets.
+
+CSV.
+
+Excel.
+
+Google Drive.
+
+Power BI.
+
+Looker Studio.
+
+ERP.
+
+API REST.
+
+---
+
+# Objetivo Final
+
+A longo prazo, a Central de Inteligência de Compras deverá deixar de ser apenas uma dashboard e tornar-se um assistente inteligente para operações de restaurantes.
+
+O sistema deverá reduzir o tempo gasto com análise de planilhas, facilitar a tomada de decisão e transformar dados históricos em conhecimento prático para a operação.
+
+Todas as futuras evoluções deverão respeitar os princípios definidos neste projeto:
+
+• Simplicidade
+• Clareza
+• Inteligência
+• Performance
+• Escalabilidade
+
+A aplicação deverá permanecer leve, intuitiva e centrada no usuário, mesmo com a adição de novas funcionalidades.

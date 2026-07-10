@@ -1,0 +1,404 @@
+# Catálogo de Insights
+## Documento 04 — Inteligência Artificial da Dashboard
+
+---
+
+# Objetivo
+
+Este documento define todas as interpretações automáticas que a aplicação deverá gerar.
+
+O objetivo é transformar números em linguagem natural, facilitando a tomada de decisão.
+
+O sistema deverá sempre explicar os dados ao usuário.
+
+Sempre que possível substituir números por interpretações.
+
+---
+
+# Filosofia
+
+O usuário não quer descobrir o que aconteceu.
+
+O usuário quer que o sistema diga o que aconteceu.
+
+Exemplo
+
+❌
+
+Consumo médio = 42
+
+✔
+
+"O consumo deste produto permaneceu estável durante todo o período analisado."
+
+---
+
+# Tipos de Insights
+
+A aplicação deverá gerar cinco grupos de informações.
+
+• Informativos
+
+• Tendências
+
+• Alertas
+
+• Recomendações
+
+• Destaques
+
+---
+
+# Informativos
+
+São mensagens neutras.
+
+Exemplos
+
+"O histórico possui 18 semanas analisadas."
+
+"Foram identificados 57 produtos ativos."
+
+"A categoria Soft possui o maior número de produtos cadastrados."
+
+"O sistema analisou 1.253 registros."
+
+---
+
+# Tendências
+
+Objetivo
+
+Mostrar mudanças de comportamento.
+
+Exemplos
+
+"O consumo de Água com Gás apresentou crescimento constante nas últimas semanas."
+
+"A categoria Drinks demonstra comportamento estável."
+
+"O Café Expresso manteve seu padrão de consumo."
+
+"O consumo de Coca-Cola Zero diminuiu em relação às semanas anteriores."
+
+"O consumo da categoria Vinhos permanece baixo."
+
+---
+
+# Alertas
+
+Objetivo
+
+Chamar atenção do gestor.
+
+Utilizar destaque visual.
+
+Cor
+
+Vermelho
+
+Exemplos
+
+"Produto sem categoria cadastrada."
+
+"Produto encontrado no histórico, mas inexistente na aba Produtos."
+
+"Produto inativo apareceu nas vendas."
+
+"Produto apresentou aumento muito acima da média."
+
+"Produto apresentou queda muito acentuada."
+
+"Categoria sem movimentação recente."
+
+---
+
+# Recomendações
+
+Objetivo
+
+Sugerir ações.
+
+Nunca emitir ordens.
+
+Sempre utilizar linguagem consultiva.
+
+Exemplos
+
+"Sugere-se acompanhar o aumento de consumo deste produto."
+
+"Recomenda-se revisar o histórico antes da próxima compra."
+
+"O padrão de consumo indica estabilidade."
+
+"Vale acompanhar este produto nas próximas semanas."
+
+"Não há indícios de mudanças significativas."
+
+---
+
+# Destaques
+
+Objetivo
+
+Mostrar os fatos mais importantes da semana.
+
+Exemplos
+
+"Água com Gás foi novamente o produto mais consumido."
+
+"Café Expresso liderou o consumo da categoria Café."
+
+"Soft permanece como principal categoria."
+
+"O consumo geral apresentou crescimento."
+
+"A última semana registrou maior volume de vendas do período."
+
+---
+
+# Insights por Produto
+
+Cada produto deverá possuir um resumo automático.
+
+Exemplo
+
+Produto
+
+Água com Gás
+
+Resumo
+
+Consumo médio
+
+Maior consumo
+
+Menor consumo
+
+Última semana
+
+Tendência
+
+Status
+
+Mensagem
+
+---
+
+Exemplo da mensagem
+
+"Água com Gás apresenta consumo consistente e permanece entre os produtos mais importantes da operação."
+
+---
+
+# Insights por Categoria
+
+Cada categoria deverá possuir um resumo.
+
+Exemplo
+
+Categoria
+
+Soft
+
+Mensagem
+
+"A categoria Soft concentra o maior volume de vendas e apresenta comportamento estável."
+
+---
+
+Categoria
+
+Drinks
+
+Mensagem
+
+"A categoria Drinks apresenta maior variação semanal e merece acompanhamento."
+
+---
+
+# Ranking Inteligente
+
+O sistema deverá criar automaticamente.
+
+Top 10 Produtos.
+
+Top 10 Categorias.
+
+Produtos que mais cresceram.
+
+Produtos que mais diminuíram.
+
+Produtos com maior estabilidade.
+
+Produtos com maior variação.
+
+---
+
+# Produtos Estáveis
+
+Características
+
+Pouca variação.
+
+Histórico consistente.
+
+Consumo previsível.
+
+Mensagem
+
+"Produto com comportamento estável."
+
+---
+
+# Produtos Instáveis
+
+Características
+
+Grande variação.
+
+Oscilação frequente.
+
+Mensagem
+
+"Produto apresenta comportamento irregular."
+
+---
+
+# Produtos Recentes
+
+Produto apareceu poucas vezes.
+
+Mensagem
+
+"Histórico insuficiente para análises avançadas."
+
+---
+
+# Produtos sem Movimento
+
+Mensagem
+
+"Produto sem movimentação recente."
+
+---
+
+# Resumo Executivo
+
+No topo da Dashboard deverá existir um resumo automático.
+
+Exemplo
+
+"Nesta semana foram analisados 57 produtos.
+
+A categoria Soft permanece líder de consumo.
+
+Foram identificados três produtos com crescimento constante.
+
+Dois produtos apresentaram queda relevante.
+
+O comportamento geral da operação permaneceu estável."
+
+---
+
+# Sistema de Prioridade
+
+Todo insight deverá possuir prioridade.
+
+Alta
+
+Média
+
+Baixa
+
+---
+
+Alta
+
+Alertas críticos.
+
+Problemas de cadastro.
+
+Mudanças bruscas.
+
+---
+
+Média
+
+Mudanças de tendência.
+
+Oscilações.
+
+Novos produtos.
+
+---
+
+Baixa
+
+Mensagens informativas.
+
+Curiosidades.
+
+Indicadores gerais.
+
+---
+
+# Cores
+
+Informação
+
+Azul
+
+Sucesso
+
+Verde
+
+Alerta
+
+Amarelo
+
+Crítico
+
+Vermelho
+
+---
+
+# Linguagem
+
+Toda comunicação deverá utilizar linguagem simples.
+
+Evitar termos técnicos.
+
+Nunca utilizar linguagem financeira.
+
+Nunca utilizar linguagem estatística.
+
+O sistema deverá conversar com o usuário.
+
+---
+
+# Regras
+
+Nunca gerar insights sem dados.
+
+Nunca inventar interpretações.
+
+Nunca utilizar frases exageradas.
+
+Sempre basear toda conclusão no histórico.
+
+Caso o histórico seja insuficiente,
+
+informar claramente.
+
+---
+
+# Objetivo Final
+
+Ao abrir a Dashboard,
+
+o usuário deverá conseguir compreender a situação do restaurante lendo apenas os insights.
+
+Os gráficos deverão servir apenas como apoio visual.
+
+A inteligência do sistema é mais importante que qualquer gráfico.

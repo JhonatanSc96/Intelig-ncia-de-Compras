@@ -1,0 +1,294 @@
+# Central de Inteligência de Compras
+## Documento 00 — Visão Geral do Projeto
+
+---
+
+# Visão Geral
+
+A Central de Inteligência de Compras é um sistema web desenvolvido para auxiliar restaurantes, bares e estabelecimentos de alimentação na análise do consumo de produtos ao longo do tempo.
+
+O sistema transforma relatórios semanais de vendas em informações estratégicas para tomada de decisão, permitindo visualizar tendências de consumo, comportamento dos produtos e recomendações de compra.
+
+O objetivo não é controlar estoque nem substituir um ERP.
+
+Seu propósito é transformar dados históricos em inteligência para compras.
+
+---
+
+# Problema
+
+Atualmente os relatórios fornecidos pelo sistema operacional do restaurante apresentam apenas informações básicas de venda.
+
+Esses relatórios dificultam responder perguntas importantes como:
+
+- Quais produtos possuem consumo constante?
+- Quais itens aumentaram ou diminuíram o consumo?
+- Quais produtos apresentam comportamento previsível?
+- Existe tendência de crescimento em alguma categoria?
+- Qual deve ser a frequência ideal de compra?
+- Quais produtos precisam de atenção imediata?
+
+Toda essa análise atualmente depende da experiência do responsável pelas compras.
+
+---
+
+# Solução
+
+Desenvolver uma aplicação web capaz de:
+
+- Ler uma base histórica construída em Google Sheets.
+- Interpretar automaticamente os dados.
+- Gerar indicadores inteligentes.
+- Exibir insights de forma visual.
+- Facilitar a tomada de decisão.
+
+A aplicação será desenvolvida inteiramente em HTML, CSS e JavaScript.
+
+Não haverá necessidade de banco de dados ou backend.
+
+Toda informação será obtida diretamente da planilha.
+
+---
+
+# Público-alvo
+
+Este sistema foi pensado para:
+
+- Gerentes de restaurante
+- Supervisores operacionais
+- Compradores
+- Proprietários
+- Bartenders responsáveis por estoque
+- Coordenadores de operação
+
+O sistema não foi desenvolvido para clientes finais.
+
+---
+
+# Objetivos
+
+O projeto possui cinco objetivos principais.
+
+## 1. Organizar os dados
+
+Criar uma base histórica padronizada.
+
+---
+
+## 2. Transformar dados em informação
+
+Apresentar os números de forma simples.
+
+---
+
+## 3. Descobrir padrões
+
+Identificar comportamento dos produtos.
+
+---
+
+## 4. Auxiliar decisões
+
+Fornecer recomendações para compras.
+
+---
+
+## 5. Economizar tempo
+
+Reduzir o tempo gasto analisando planilhas.
+
+---
+
+# Escopo
+
+O sistema deverá ser capaz de:
+
+✓ Ler uma planilha Google Sheets.
+
+✓ Ler toda a base histórica.
+
+✓ Atualizar automaticamente ao alterar a planilha.
+
+✓ Gerar gráficos.
+
+✓ Calcular médias.
+
+✓ Calcular tendências.
+
+✓ Identificar crescimento.
+
+✓ Identificar queda.
+
+✓ Mostrar rankings.
+
+✓ Gerar alertas.
+
+✓ Gerar recomendações automáticas.
+
+---
+
+# Fora do Escopo
+
+O projeto NÃO deverá:
+
+Controlar estoque.
+
+Emitir pedidos.
+
+Controlar financeiro.
+
+Cadastrar fornecedores.
+
+Calcular CMV.
+
+Emitir notas fiscais.
+
+Controlar caixa.
+
+Alterar dados da planilha.
+
+Editar informações do usuário.
+
+Modificar produtos.
+
+O sistema é apenas um analisador inteligente.
+
+---
+
+# Fonte de Dados
+
+Toda informação será proveniente de uma planilha Google Sheets.
+
+A planilha será considerada a única fonte oficial de dados.
+
+A aplicação nunca deverá armazenar informações localmente.
+
+Toda atualização deverá ocorrer através da leitura da planilha.
+
+---
+
+# Arquitetura Geral
+
+Google Sheets
+
+↓
+
+Base Histórica
+
+↓
+
+Motor de Inteligência
+
+↓
+
+Dashboard HTML
+
+---
+
+# Filosofia do Projeto
+
+A prioridade deste sistema não é apresentar gráficos.
+
+A prioridade é responder perguntas.
+
+Sempre que possível, o sistema deverá substituir gráficos complexos por respostas objetivas.
+
+Exemplos:
+
+"Quais produtos merecem atenção?"
+
+"Quais produtos possuem consumo estável?"
+
+"Quais produtos cresceram nas últimas semanas?"
+
+"Quais produtos diminuíram o consumo?"
+
+"O que deve ser comprado esta semana?"
+
+---
+
+# Experiência do Usuário
+
+O usuário deve conseguir entender a situação geral do restaurante em menos de dois minutos.
+
+Todas as informações deverão ser apresentadas de forma clara.
+
+A interface deverá transmitir a sensação de um software profissional.
+
+Nunca deverá parecer apenas uma planilha com gráficos.
+
+---
+
+# Princípios
+
+O projeto seguirá cinco princípios.
+
+## Simplicidade
+
+Poucos cliques.
+
+Pouca configuração.
+
+---
+
+## Clareza
+
+Toda informação precisa possuir significado.
+
+---
+
+## Inteligência
+
+O sistema deve interpretar os dados.
+
+Não apenas exibi-los.
+
+---
+
+## Velocidade
+
+A interface deve carregar rapidamente.
+
+---
+
+## Escalabilidade
+
+Novas funcionalidades poderão ser adicionadas futuramente sem necessidade de remodelar a base de dados.
+
+---
+
+# Tecnologias previstas
+
+HTML5
+
+TailwindCSS
+
+JavaScript ES6
+
+Chart.js
+
+Google Sheets
+
+PapaParse (caso seja utilizada importação CSV)
+
+Google Charts (opcional)
+
+---
+
+# Resultado Esperado
+
+Ao abrir o sistema o usuário deverá compreender imediatamente:
+
+Como foi a última semana.
+
+Quais produtos tiveram maior consumo.
+
+Quais produtos merecem atenção.
+
+Quais categorias cresceram.
+
+Quais categorias diminuíram.
+
+Quais compras provavelmente precisarão ser realizadas.
+
+Tudo isso sem necessidade de interpretar planilhas manualmente.

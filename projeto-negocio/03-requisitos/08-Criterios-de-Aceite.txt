@@ -1,0 +1,304 @@
+# Documento 08
+# Critérios de Aceite
+
+---
+
+# Objetivo
+
+Este documento define os critérios mínimos para considerar a Central de Inteligência de Compras concluída.
+
+A aplicação somente será considerada pronta quando TODOS os critérios abaixo forem atendidos.
+
+---
+
+# Estrutura
+
+A aplicação deverá possuir:
+
+✔ Sidebar
+
+✔ Header
+
+✔ Cards superiores
+
+✔ Área de gráficos
+
+✔ Área de Insights
+
+✔ Ranking
+
+✔ Alertas
+
+✔ Recomendações
+
+✔ Tabela inteligente
+
+✔ Responsividade
+
+---
+
+# Leitura da Planilha
+
+A aplicação deverá:
+
+✔ Ler Google Sheets automaticamente
+
+✔ Interpretar corretamente todas as colunas
+
+✔ Ignorar linhas vazias
+
+✔ Ignorar produtos inativos
+
+✔ Atualizar após alteração da planilha
+
+✔ Nunca alterar a planilha
+
+---
+
+# Interface
+
+A interface deverá:
+
+✔ Possuir Dark Mode
+
+✔ Utilizar fonte Inter
+
+✔ Utilizar Lucide Icons
+
+✔ Utilizar TailwindCSS
+
+✔ Layout moderno
+
+✔ Layout limpo
+
+✔ Boa hierarquia visual
+
+✔ Boa legibilidade
+
+✔ Espaçamento consistente
+
+---
+
+# Dashboard
+
+A Dashboard deverá mostrar
+
+✔ Produtos ativos
+
+✔ Categorias
+
+✔ Semanas analisadas
+
+✔ Consumo total
+
+✔ Evolução temporal
+
+✔ Ranking de produtos
+
+✔ Ranking de categorias
+
+✔ Insights
+
+✔ Alertas
+
+✔ Recomendações
+
+✔ Resumo Executivo
+
+---
+
+# Gráficos
+
+Todos deverão
+
+✔ Ser responsivos
+
+✔ Possuir Tooltip
+
+✔ Atualizar após filtros
+
+✔ Utilizar Chart.js
+
+✔ Nunca utilizar gráficos 3D
+
+✔ Nunca utilizar excesso de cores
+
+---
+
+# Pesquisa
+
+A pesquisa deverá
+
+✔ Filtrar em tempo real
+
+✔ Pesquisar por código
+
+✔ Pesquisar por produto
+
+✔ Pesquisar por categoria
+
+---
+
+# Filtros
+
+Filtros deverão atualizar
+
+✔ Cards
+
+✔ Tabelas
+
+✔ Gráficos
+
+✔ Insights
+
+✔ Alertas
+
+✔ Recomendações
+
+Sem recarregar a página.
+
+---
+
+# Insights
+
+Os Insights deverão
+
+✔ Ser gerados automaticamente
+
+✔ Nunca serem escritos manualmente
+
+✔ Utilizar linguagem simples
+
+✔ Nunca inventar informações
+
+✔ Sempre utilizar dados reais
+
+✔ Possuir contexto
+
+---
+
+# Recomendações
+
+O sistema deverá gerar recomendações automáticas.
+
+Nunca emitir ordens.
+
+Sempre sugerir ações.
+
+---
+
+# Alertas
+
+Alertas deverão possuir níveis
+
+Informação
+
+Sucesso
+
+Atenção
+
+Crítico
+
+Cada nível deverá possuir cor própria.
+
+---
+
+# Performance
+
+A aplicação deverá
+
+✔ Abrir rapidamente
+
+✔ Atualizar rapidamente
+
+✔ Evitar cálculos repetidos
+
+✔ Evitar múltiplas leituras
+
+✔ Não travar com grandes volumes
+
+---
+
+# Código
+
+O código deverá
+
+✔ Estar organizado
+
+✔ Estar modularizado
+
+✔ Possuir funções pequenas
+
+✔ Não possuir código duplicado
+
+✔ Ser fácil de manter
+
+✔ Ser fácil de expandir
+
+---
+
+# Responsividade
+
+Desktop
+
+Experiência completa.
+
+Tablet
+
+Experiência adaptada.
+
+Mobile
+
+Experiência funcional.
+
+Nenhuma informação importante poderá desaparecer.
+
+---
+
+# Escalabilidade
+
+A arquitetura deverá permitir adicionar futuramente
+
+Estoque
+
+Compras
+
+Fornecedores
+
+CMV
+
+Novos gráficos
+
+Novos indicadores
+
+Sem necessidade de reescrever o projeto.
+
+---
+
+# Experiência
+
+Ao abrir a Dashboard o usuário deverá compreender em menos de dois minutos:
+
+Como foi o período analisado.
+
+Quais produtos lideram.
+
+Quais categorias cresceram.
+
+Quais produtos merecem atenção.
+
+Quais produtos apresentam estabilidade.
+
+Quais mudanças ocorreram recentemente.
+
+---
+
+# Critério Final
+
+A aplicação somente será considerada concluída quando transmitir a sensação de um software profissional de Business Intelligence voltado para operações de restaurantes.
+
+Não deverá parecer uma planilha.
+
+Não deverá parecer um relatório.
+
+Deverá parecer um produto completo.
